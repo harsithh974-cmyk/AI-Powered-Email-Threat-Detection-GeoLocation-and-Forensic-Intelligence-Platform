@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ThreatGuard Email Threat Detection Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <!-- Brand / Overview Panel -->
+        <section class="auth-brand-panel">
+            <div>
+                <div class="brand-mark">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">ThreatGuard</div>
+                        <div class="brand-tag">Email Security &amp; Forensics</div>
+                    </div>
+                </div>
+
+                <h2 class="auth-hero-title">AI-Powered Email Threat Detection Platform</h2>
+                <p class="auth-hero-text">
+                    Inspect suspicious <code>.eml</code> email files safely inside an isolated web dashboard powered by Java, Spring Boot, Jakarta Mail, and MySQL.
+                </p>
+
+                <ul class="module-list">
+                    <li>
+                        <span class="module-num">1</span>
+                        <div>
+                            <strong>User Authentication</strong>
+                            <span>BCrypt password hashing, validation, and session protection</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="module-num">2</span>
+                        <div>
+                            <strong>Email Upload &amp; Parsing</strong>
+                            <span>Extract sender, receiver, subject, body, raw headers, and URLs</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="module-num">3</span>
+                        <div>
+                            <strong>Threat Detection Engine</strong>
+                            <span>Rule-based baseline classification (Safe / Suspicious / Malicious)</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-footnote">
+                B.Tech IT Project — Phase 1 Build (Modules 1–3 of 8). Remaining ML &amp; forensic modules planned for future phases.
+            </div>
+        </section>
+
+        <!-- Sign-In Form Panel -->
+        <section class="auth-form-panel">
+            <h1>Sign In</h1>
+            <p class="auth-subtitle">Enter your registered credentials to open the investigation dashboard.</p>
+
+            <div id="authAlert" class="alert hidden" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@college.edu" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account? <a href="/register">Create an account</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

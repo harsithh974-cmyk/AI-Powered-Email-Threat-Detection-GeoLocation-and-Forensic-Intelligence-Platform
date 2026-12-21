@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation Dashboard — ThreatGuard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="brand-mark">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-name">ThreatGuard</div>
+                    <div class="brand-tag">Cybersecurity Investigation Console</div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <span class="scope-pill">Phase 1 · Modules 1–3 Active</span>
+                <span class="user-pill">Analyst: <strong id="userDisplayName">Loading...</strong></span>
+                <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Page Title -->
+        <section class="page-header">
+            <div>
+                <h1>Email Threat Investigation Dashboard</h1>
+                <p>Upload raw <code>.eml</code> files to parse headers, body text, and URLs, then run automated threat classification.</p>
+            </div>
+            <button type="button" id="newScanBtn" class="btn btn-primary">+ New Email Scan</button>
+        </section>
+
+        <!-- Summary KPIs (Derived strictly from user's MySQL scan history) -->
+        <section class="kpi-grid" aria-label="Scan summary counts">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Emails Scanned</div>
+                <div class="kpi-value" id="kpiTotal">0</div>
+            </div>
+            <div class="kpi-card kpi-safe">
+                <div class="kpi-label">Safe</div>
+                <div class="kpi-value" id="kpiSafe">0</div>
+            </div>
+            <div class="kpi-card kpi-suspicious">
+                <div class="kpi-label">Suspicious</div>
+                <div class="kpi-value" id="kpiSuspicious">0</div>
+            </div>
+            <div class="kpi-card kpi-malicious">
+                <div class="kpi-label">Malicious</div>
+                <div class="kpi-value" id="kpiMalicious">0</div>
+            </div>
+        </section>
+
+        <!-- Top Split Grid: Upload (Module 2) + Threat Result (Module 3) -->
+        <section class="workspace-grid">
+            <!-- Module 2 Upload Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Upload Suspicious Email (.eml)</h2>
+                        <p class="card-subtitle">Module 2 · Accepts RFC 5322 <code>.eml</code> files up to 5 MB</p>
+                    </div>
+                </div>
+
+                <div id="uploadError" class="alert alert-error hidden" role="alert"></div>
+
+                <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload .eml file">
+                    <div class="dropzone-icon" aria-hidden="true">
+                        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="dropzone-title">Drag &amp; drop your <code>.eml</code> file here</div>
+                    <div class="dropzone-hint">or browse from your computer · max 5 MB</div>
+                    <button type="button" id="browseBtn" class="btn btn-ghost btn-sm">Choose .eml File</button>
+                    <input type="file" id="emlFileInput" accept=".eml" class="hidden">
+                </div>
+
+                <div id="selectedFileBox" class="selected-file hidden">
+                    <div class="selected-file-meta">
+                        <strong id="selectedFileName">file.eml</strong>
+                        <small id="selectedFileSize">0 KB</small>
+                    </div>
+                    <button type="button" id="clearFileBtn" class="btn btn-danger-outline btn-sm">Clear</button>
+                </div>
+
+                <div class="upload-actions">
+                    <button type="button" id="analyzeBtn" class="btn btn-primary btn-full" disabled>
+                        <span id="analyzeSpinner" class="spinner hidden" aria-hidden="true"></span>
+                        <span id="analyzeBtnLabel">Analyze Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Module 3 Threat Detection Result Card -->
+            <div class="card" id="threatPanel">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Threat Detection Verdict</h2>
+                        <p class="card-subtitle">Module 3 · Baseline heuristic analysis (decoupled for future TF-IDF + Naive Bayes)</p>
+                    </div>
+                </div>
+
+                <div id="threatEmptyState" class="empty-state">
+                    Upload an <code>.eml</code> file or select a past scan below to view the classification verdict, risk score, and reasons.
+                </div>
+
+                <div id="threatResultContent" class="hidden">
+                    <div id="verdictBanner" class="verdict-banner">
+                        <div>
+                            <span id="verdictBadge" class="verdict-badge">SAFE</span>
+                            <div id="verdictFile" style="margin-top: 8px; font-weight: 600; font-size: 0.9rem;"></div>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-number" id="scoreNumber">0/100</div>
+                            <div class="score-label">Risk Score</div>
+                        </div>
+                    </div>
+
+                    <div class="score-track" aria-label="Risk score meter">
+                        <div id="scoreFill" class="score-fill"></div>
+                    </div>
+
+                    <div class="detector-meta" id="detectorMeta"></div>
+
+                    <div class="indicators-label">Classification Reasons</div>
+                    <ul id="reasonsList" class="reasons-list"></ul>
+
+                    <div id="indicatorsWrap" class="indicators-wrap hidden">
+                        <div class="indicators-label">Matched Indicators</div>
+                        <div id="indicatorChips" class="chip-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extracted Email Information Panel (Module 2) -->
+        <section class="card details-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Extracted Email Information</h2>
+                    <p class="card-subtitle">Parsed via Jakarta Mail · All content and URLs are displayed safely as plain text</p>
+                </div>
+            </div>
+
+            <div id="detailsEmptyState" class="empty-state">
+                No email selected yet. Parsed metadata, email body, raw headers, and extracted URLs will appear here.
+            </div>
+
+            <div id="detailsContent" class="hidden">
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="overview">Overview &amp; Body</button>
+                    <button type="button" class="tab-btn" data-tab="urls" id="urlCountTab">Extracted URLs (0)</button>
+                    <button type="button" class="tab-btn" data-tab="headers">Raw Headers</button>
+                </div>
+
+                <!-- Tab 1: Overview & Body -->
+                <div id="tabOverview">
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <div class="meta-key">Sender (From)</div>
+                            <div class="meta-val" id="metaFrom"></div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-key">Receiver (To / CC)</div>
+                            <div class="meta-val" id="metaTo"></div>
+                        </div>
+                        <div class="meta-item full">
+                            <div class="meta-key">Subject</div>
+                            <div class="meta-val" id="metaSubject"></div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-key">Email Date Header</div>
+                            <div class="meta-val" id="metaDate"></div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-key">Uploaded File Size</div>
+                            <div class="meta-val" id="metaFileSize"></div>
+                        </div>
+                    </div>
+
+                    <div class="code-toolbar">
+                        <span>Readable Email Body</span>
+                        <button type="button" id="copyBodyBtn" class="btn btn-ghost btn-sm">Copy Body</button>
+                    </div>
+                    <pre id="emailBodyBox" class="content-box"></pre>
+                </div>
+
+                <!-- Tab 2: Extracted URLs -->
+                <div id="tabUrls" class="hidden">
+                    <div id="urlEmptyState" class="empty-state hidden">
+                        No URLs were detected inside the subject or body of this email.
+                    </div>
+                    <ul id="urlList" class="url-list"></ul>
+                </div>
+
+                <!-- Tab 3: Raw Headers -->
+                <div id="tabHeaders" class="hidden">
+                    <div class="code-toolbar">
+                        <span>Complete Raw RFC 5322 Headers</span>
+                        <button type="button" id="copyHeadersBtn" class="btn btn-ghost btn-sm">Copy Headers</button>
+                    </div>
+                    <pre id="rawHeadersBox" class="content-box"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Scan History (MySQL) -->
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title">Recent Scan History</h2>
+                    <p class="card-subtitle">Stored in MySQL and scoped exclusively to your signed-in account</p>
+                </div>
+                <button type="button" id="refreshHistoryBtn" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+
+            <div id="historyEmptyState" class="empty-state">
+                You have not scanned any emails yet. Try uploading one of the test files in the <code>sample-emails/</code> folder.
+            </div>
+
+            <div id="historyTableWrap" class="table-wrap hidden">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th>Verdict</th>
+                            <th>Score</th>
+                            <th>Analyzed At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            AI-Powered Email Threat Detection, GeoLocation &amp; Forensic Intelligence Platform · Phase 1 (Modules 1–3 Implemented)
+        </footer>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

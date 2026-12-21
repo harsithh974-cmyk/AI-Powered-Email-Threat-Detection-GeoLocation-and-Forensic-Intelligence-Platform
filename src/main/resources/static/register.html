@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — ThreatGuard Email Threat Detection Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <!-- Brand / Overview Panel -->
+        <section class="auth-brand-panel">
+            <div>
+                <div class="brand-mark">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">ThreatGuard</div>
+                        <div class="brand-tag">Email Security &amp; Forensics</div>
+                    </div>
+                </div>
+
+                <h2 class="auth-hero-title">Create Your Analyst Account</h2>
+                <p class="auth-hero-text">
+                    All accounts are stored securely in MySQL with salted BCrypt password hashing. Your uploaded <code>.eml</code> scans stay linked privately to your account.
+                </p>
+
+                <ul class="module-list">
+                    <li>
+                        <span class="module-num">1</span>
+                        <div>
+                            <strong>Strong Password Policy</strong>
+                            <span>Enforced on both the browser form and Spring Boot backend</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="module-num">2</span>
+                        <div>
+                            <strong>Isolated Parsing</strong>
+                            <span>Embedded links are extracted as safe, non-clickable text</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="module-num">3</span>
+                        <div>
+                            <strong>Ready for ML Upgrade</strong>
+                            <span>Pluggable detector interface designed for TF-IDF + Naive Bayes</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-footnote">
+                B.Tech IT Project — Phase 1 Build (Modules 1–3 of 8).
+            </div>
+        </section>
+
+        <!-- Registration Form Panel -->
+        <section class="auth-form-panel">
+            <h1>Register</h1>
+            <p class="auth-subtitle">Fill in your details below to register a new account.</p>
+
+            <div id="authAlert" class="alert hidden" role="alert"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g., Arjun Kumar" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@college.edu" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Create a strong password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="password">Show</button>
+                    </div>
+                    <ul class="password-rules" aria-label="Password requirements">
+                        <li id="ruleLength">At least 8 characters</li>
+                        <li id="ruleUpper">One uppercase (A–Z)</li>
+                        <li id="ruleLower">One lowercase (a–z)</li>
+                        <li id="ruleDigit">One number (0–9)</li>
+                        <li id="ruleSpecial">One special symbol</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Re-enter your password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="/login">Sign in here</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+From: "Secure Bank Support" <security@bank-update.example>
+Reply-To: verify-desk@account-help.test
+Return-Path: <mailer@different-sender.xyz>
+To: student@college.example
+Subject: URGENT ACTION REQUIRED!! Account will be suspended today!!
+Date: Mon, 21 Dec 2026 14:40:00 +0000
+Message-ID: <phish-003@bank-update.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="boundary-sample-123"
+
+--boundary-sample-123
+Content-Type: text/plain; charset=UTF-8
+
+Dear Valued Customer,
+
+We detected unusual activity and an unauthorized login on your account.
+Your account will be suspended within 24 hours unless you verify your account
+immediately.
+
+Please click here to verify and enter your password and OTP:
+http://secure-login-check.xyz/verify/account
+
+Failure to act now will result in permanent closure.
+--boundary-sample-123
+Content-Type: text/html; charset=UTF-8
+
+<html>
+  <body>
+    <p><strong>Dear Valued Customer,</strong></p>
+    <p>We detected <b>unusual activity</b> on your account. Your account will be suspended within 24 hours unless you verify your account immediately.</p>
+    <p><a href="http://secure-login-check.xyz/verify/account">Click here to verify your account</a></p>
+    <p>Please enter your password and one-time password (OTP) to confirm your identity.</p>
+  </body>
+</html>
+--boundary-sample-123--

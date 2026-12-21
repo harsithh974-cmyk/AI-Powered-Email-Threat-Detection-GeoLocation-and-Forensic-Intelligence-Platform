@@ -1,0 +1,19 @@
+From: "Parcel Alerts" <alerts@fast-parcel.example>
+To: student@college.example
+Subject: Action needed: Overdue invoice for parcel delivery
+Date: Mon, 21 Dec 2026 11:15:00 +0530
+Message-ID: <parcel-002@fast-parcel.example>
+Return-Path: <bounce@mailer-notify.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello Customer,
+
+We could not complete your shipment today because of an overdue invoice
+on file. Please review the details within 24 hours so we can reschedule
+delivery.
+
+Check status here: https://bit.ly/sample-parcel-check
+
+Thank you,
+Fast Parcel Team
